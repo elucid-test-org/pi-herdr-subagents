@@ -20,8 +20,8 @@ the child itself operates autonomously.
 This setup discovers agent definitions from global `~/.pi/agent/agents/*.md` and project-local
 `.pi/agents/*.md` files, with project-local definitions overriding global ones; these roles are
 configuration defaults rather than definitions bundled with this extension. All seven current
-global definitions default to autonomous operation (`auto-exit: true`), though they can be
-spawned interactively when requested.
+global definitions default to autonomous operation (`auto-exit: true`). Making one long-running
+requires a project-local `.pi/agents/*.md` override with `auto-exit: false`.
 
 - **`spec`** — Clarifies WHAT to build: intent, requirements, effort, and success criteria.
 - **`planner`** — Determines HOW to build a confirmed spec by validating approaches and
