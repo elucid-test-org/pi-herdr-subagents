@@ -30,9 +30,10 @@ directly at any time.
 Whether a child stays open is governed by **auto-exit**. Definitions with `auto-exit: true`
 finish their turn, write a completion sidecar, and close; non-auto-exit definitions remain
 available for user interaction and finish through `subagent_done` or when the user exits.
-`interactive` is a separate flag used for labeling and reporting, resolved from an explicit tool
-parameter, the agent definition's `interactive` frontmatter, then the inverse of `auto-exit`.
-It does not override lifecycle behavior: an interactive auto-exit child still closes.
+`interactive` is separate metadata recorded on the launch and running-subagent records. It is
+resolved from an explicit tool parameter, the agent definition's `interactive` frontmatter,
+then the inverse of `auto-exit`; it does not override lifecycle behavior, so an interactive
+auto-exit child still closes.
 
 Agent definitions are discovered from project-local `.pi/agents/*.md` and global
 `~/.pi/agent/agents/*.md`; project-local definitions override global definitions with the same
