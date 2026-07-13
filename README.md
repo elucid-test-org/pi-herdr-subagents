@@ -5,6 +5,36 @@ on [herdr](https://github.com/ogulcancelik/herdr) — spawn, resume, and interru
 herdr panes with truthful lifecycle events. **Fully non-blocking**: the orchestrator keeps
 working while subagents run; results are steered back as async messages that wake it up.
 
+## Interactive subagents
+
+Every subagent opens in its own visible, dedicated herdr pane while the parent orchestrator
+keeps working. Spawning is asynchronous—fire-and-forget from the parent's perspective—in both
+modes. Autonomous subagents perform a scoped task, auto-exit after clean completion, and steer
+the result back to wake the parent. Interactive subagents are long-running, user-driven pane
+sessions: enter the pane and continue the conversation directly until the subagent is
+explicitly completed or exited. Fire-and-forget describes the parent tool call, not whether
+the child itself operates autonomously.
+
+### Default agent roles
+
+This setup discovers agent definitions from global `~/.pi/agent/agents/*.md` and project-local
+`.pi/agents/*.md` files, with project-local definitions overriding global ones; these roles are
+configuration defaults rather than definitions bundled with this extension. All seven current
+global definitions default to autonomous operation (`auto-exit: true`), though they can be
+spawned interactively when requested.
+
+- **`spec`** — Clarifies WHAT to build: intent, requirements, effort, and success criteria.
+- **`planner`** — Determines HOW to build a confirmed spec by validating approaches and
+  creating executable plans and todos.
+- **`master-planner`** — Provides an alternate role for the same spec-to-plan workflow.
+- **`scout`** — Performs fast, read-only codebase reconnaissance, mapping relevant files,
+  conventions, and gotchas.
+- **`worker`** — Implements scoped todos, runs verification, and commits polished changes.
+- **`reviewer`** — Reviews changes for correctness, security, and quality without implementing
+  fixes.
+- **`visual-tester`** — Drives web UIs through Chrome CDP for visual and interaction QA, then
+  produces a structured report.
+
 ## Origins & credit
 
 This extension is a herdr-native descendant of
