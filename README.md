@@ -1,3 +1,17 @@
+<p align="center">
+  <a href="https://modem.dev?utm_source=github&utm_medium=oss&utm_campaign=oss_pi-herdr-subagents&utm_content=readme_header">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://modem.dev/images/logo/svg/modem-combined-white.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://modem.dev/images/logo/svg/modem-combined-black.svg">
+      <img src="https://modem.dev/images/logo/svg/modem-combined-black.svg" alt="Modem" width="220">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  Sponsored by <a href="https://modem.dev?utm_source=github&utm_medium=oss&utm_campaign=oss_pi-herdr-subagents&utm_content=readme_header">Modem</a>.
+</p>
+
 # pi-herdr-subagents
 
 Interactive subagent orchestration for [pi](https://github.com/earendil-works/pi), built natively
