@@ -5,6 +5,37 @@ on [herdr](https://github.com/ogulcancelik/herdr) — spawn, resume, and interru
 herdr panes with truthful lifecycle events. **Fully non-blocking**: the orchestrator keeps
 working while subagents run; results are steered back as async messages that wake it up.
 
+## Interactive subagents
+
+Unlike a hidden background model call, each subagent is a real child `pi` session in its own
+**visible herdr pane**. The orchestrator's `subagent` and `subagent_resume` calls are
+fire-and-forget and non-blocking. Completion and help requests automatically return as steer
+messages that wake the parent, while the user can focus the child pane and interact with it
+directly at any time.
+
+Here, **interactive** specifically means a long-running, user-driven child that stays open after
+its autonomous turn. Whether a child is interactive is resolved in this order: an explicit
+`interactive` tool parameter, the agent definition's `interactive` frontmatter, then the inverse
+of `auto-exit`. Autonomous definitions with `auto-exit: true` finish their turn, write a
+completion sidecar, and close. Non-auto-exit definitions remain available for user interaction
+and finish through `subagent_done` or when the user exits.
+
+Agent definitions are discovered from project-local `.pi/agents/*.md` and global
+`~/.pi/agent/agents/*.md`; project-local definitions override global definitions with the same
+name. This extension does not bundle agent files, but this setup provides these defaults:
+
+### Default agents
+
+| Agent | What it does |
+|---|---|
+| `planner` | Interactive planning agent - takes a spec and figures out HOW to build it. Explores approaches, validates design, writes plans, creates todos. |
+| `worker` | Implements tasks from todos - writes code, runs tests, commits with polished messages |
+| `reviewer` | Code review agent - reviews changes for quality, security, and correctness |
+| `scout` | Fast codebase reconnaissance - maps existing code, conventions, and patterns for a task |
+| `spec` | Interactive spec agent - clarifies intent, requirements, effort level, and success criteria. Answers "WHAT are we building?" so the planner can focus on HOW. |
+| `visual-tester` | Visual QA tester — navigates web UIs via Chrome CDP, spots visual issues, tests interactions, produces structured reports |
+| `master-planner` | Interactive planning agent - takes a spec and figures out HOW to build it. Explores approaches, validates design, writes plans, creates todos. |
+
 ## Origins & credit
 
 This extension is a herdr-native descendant of
