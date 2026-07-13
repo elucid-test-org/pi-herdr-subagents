@@ -5,6 +5,29 @@ on [herdr](https://github.com/ogulcancelik/herdr) — spawn, resume, and interru
 herdr panes with truthful lifecycle events. **Fully non-blocking**: the orchestrator keeps
 working while subagents run; results are steered back as async messages that wake it up.
 
+## Interactive subagents
+
+Subagents can run in two modes:
+
+- **Interactive subagents** are long-running Pi sessions in dedicated herdr panes. The user can focus the pane and converse with them directly while the orchestrator remains available in its own pane.
+- **Autonomous subagents** are fire-and-forget jobs. The orchestrator spawns a task, continues working without polling, and is woken automatically when the subagent completes or needs attention.
+
+Both modes are asynchronous from the orchestrator's perspective. A spawn can opt into interactive behavior with `interactive: true`; agent frontmatter may also set `interactive`, and otherwise `auto-exit: false` implies interactive behavior.
+
+The standard Modem setup includes these agent definitions:
+
+| Agent | Purpose |
+|---|---|
+| `worker` | Implements tasks from todos — writes code, runs tests, commits with polished messages |
+| `planner` | Interactive planning agent — takes a spec and figures out HOW to build it; explores approaches, validates design, writes plans, and creates todos |
+| `master-planner` | Interactive planning agent — takes a spec and figures out HOW to build it; explores approaches, validates design, writes plans, and creates todos |
+| `reviewer` | Code review agent — reviews changes for quality, security, and correctness |
+| `scout` | Fast codebase reconnaissance — maps existing code, conventions, and patterns for a task |
+| `spec` | Interactive spec agent — clarifies intent, requirements, effort level, and success criteria; answers “WHAT are we building?” so the planner can focus on HOW |
+| `visual-tester` | Visual QA tester — navigates web UIs via Chrome CDP, spots visual issues, tests interactions, and produces structured reports |
+
+Agent definitions are discovered from `~/.pi/agent/agents/*.md`; project-local `.pi/agents/*.md` definitions override globals. The extension itself does not bundle an `agents/` directory.
+
 ## Origins & credit
 
 This extension is a herdr-native descendant of
