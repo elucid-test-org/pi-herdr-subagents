@@ -5,6 +5,32 @@ on [herdr](https://github.com/ogulcancelik/herdr) — spawn, resume, and interru
 herdr panes with truthful lifecycle events. **Fully non-blocking**: the orchestrator keeps
 working while subagents run; results are steered back as async messages that wake it up.
 
+## Interactive subagents
+
+A parent/orchestrator pi session launches specialized child pi sessions into visible herdr
+panes. These panes are genuinely interactive: you can watch a child work, focus its pane, and
+converse with it directly when useful. Spawning is non-blocking, so the orchestrator keeps
+working and can run multiple children concurrently.
+
+Autonomous children report completion or failure through async steer messages. Interactive
+children can instead remain open for user guidance, while still supporting resume and
+interrupt. The seven agent roles commonly used in this setup are:
+
+| Agent | Role |
+|---|---|
+| `worker` | Executes scoped todos, edits code, runs tests, and reports and commits completed work. |
+| `planner` | Interactively turns a clarified spec into a technical plan and executable todos. |
+| `master-planner` | Interactively develops and validates the higher-level technical plan, stopping at the agreed plan rather than creating todos. |
+| `reviewer` | Performs read-only review for correctness, security, and code quality, reporting findings rather than fixing them. |
+| `scout` | Performs fast, read-only reconnaissance to map files, conventions, dependencies, and gotchas. |
+| `spec` | Interactively clarifies what to build: intent, requirements, scope, effort, and success criteria. |
+| `visual-tester` | Drives browser-based visual QA, checks interactions and layout, and reports results without implementing fixes. |
+
+The extension deliberately bundles no `agents/` directory. It discovers markdown definitions
+from global `~/.pi/agent/agents/*.md` and project-local `.pi/agents/*.md`, with project-local
+definitions overriding global definitions of the same name. Run `subagents_list` to see the
+effective definitions; [Tools & commands](#tools--commands) has more detail.
+
 ## Origins & credit
 
 This extension is a herdr-native descendant of
